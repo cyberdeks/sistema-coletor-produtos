@@ -1,5 +1,6 @@
 import tkinter as tk
 from automacao import Automacao
+from excel import salvar_em_excel
 
 
 class App:
@@ -38,7 +39,11 @@ class App:
         try:
             automacao = Automacao(login, senha)
             resultado = automacao.executar()
-            self.label_resultado.config(text=resultado)
+            
+            salvar_em_excel(resultado)
+
+            self.label_resultado.config(text=f"{len(resultado)} produtos coletados e salvos em Excel.")
+
         except Exception as erro:
             self.label_resultado.config(text=f"Erro: {erro}")
 
